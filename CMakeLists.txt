@@ -29,9 +29,6 @@ message(STATUS "Building ${PROJECT_NAME} with Qt ${Qt6Core_VERSION}")
 include(CMakePackageConfigHelpers)
 include(GNUInstallDirs)             # Standard directories for installation
 
-set(CMAKE_AUTOMOC ON)
-set(CMAKE_INCLUDE_CURRENT_DIR ON)
-
 set(SYSSTAT_LIBRARY_NAME "sysstat-qt6")
 set(HEADER_NAMESPACE "SysStat")
 
