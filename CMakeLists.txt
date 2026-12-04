@@ -18,15 +18,16 @@ set(QT_MINIMUM_VERSION "6.10.0")
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 
 find_package(lxqt2-build-tools ${LXQTBT_MINIMUM_VERSION} REQUIRED)
+include(LXQtPreventInSourceBuilds)
+include(LXQtCreatePkgConfigFile)
+include(LXQtCreatePortableHeaders)
+include(LXQtCompilerSettings NO_POLICY_SCOPE)
+
 find_package(Qt6Core ${QT_MINIMUM_VERSION} REQUIRED)
 message(STATUS "Building ${PROJECT_NAME} with Qt ${Qt6Core_VERSION}")
 
 include(CMakePackageConfigHelpers)
 include(GNUInstallDirs)             # Standard directories for installation
-include(LXQtPreventInSourceBuilds)
-include(LXQtCreatePkgConfigFile)
-include(LXQtCreatePortableHeaders)
-include(LXQtCompilerSettings NO_POLICY_SCOPE)
 
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
