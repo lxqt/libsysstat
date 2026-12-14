@@ -18,18 +18,16 @@ set(QT_MINIMUM_VERSION "6.10.0")
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 
 find_package(lxqt2-build-tools ${LXQTBT_MINIMUM_VERSION} REQUIRED)
-find_package(Qt6Core ${QT_MINIMUM_VERSION} REQUIRED)
-message(STATUS "Building ${PROJECT_NAME} with Qt ${Qt6Core_VERSION}")
-
-include(CMakePackageConfigHelpers)
-include(GNUInstallDirs)             # Standard directories for installation
 include(LXQtPreventInSourceBuilds)
 include(LXQtCreatePkgConfigFile)
 include(LXQtCreatePortableHeaders)
 include(LXQtCompilerSettings NO_POLICY_SCOPE)
 
-set(CMAKE_AUTOMOC ON)
-set(CMAKE_INCLUDE_CURRENT_DIR ON)
+find_package(Qt6Core ${QT_MINIMUM_VERSION} REQUIRED)
+message(STATUS "Building ${PROJECT_NAME} with Qt ${Qt6Core_VERSION}")
+
+include(CMakePackageConfigHelpers)
+include(GNUInstallDirs)             # Standard directories for installation
 
 set(SYSSTAT_LIBRARY_NAME "sysstat-qt6")
 set(HEADER_NAMESPACE "SysStat")
@@ -68,8 +66,6 @@ set(SYSSTAT_SRCS
     netstat.cpp
 )
 
-set(SYSSTAT_QM_FILES "")
-
 set(APP_SHARE_DIR "${CMAKE_INSTALL_DATAROOTDIR}/${SYSSTAT_LIBRARY_NAME}")
 
 add_library(${SYSSTAT_LIBRARY_NAME}
@@ -77,7 +73,6 @@ add_library(${SYSSTAT_LIBRARY_NAME}
         ${SYSSTAT_PUBLIC_HDRS}
         ${SYSSTAT_PRIVATE_HDRS}
         ${SYSSTAT_SRCS}
-        ${SYSSTAT_QM_FILES}
 )
 
 target_link_libraries(${SYSSTAT_LIBRARY_NAME} Qt6::Core)
@@ -133,8 +128,6 @@ install(FILES
     DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/${SYSSTAT_LIBRARY_NAME}/${HEADER_NAMESPACE}"
     COMPONENT Devel
 )
-
-#install(FILES ${SYSSTAT_QM_FILES} DESTINATION "${APP_SHARE_DIR}")
 
 export(TARGETS
     ${SYSSTAT_LIBRARY_NAME}
